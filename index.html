@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Casa del Búho Experiences | Arte, Salud Mental e Inclusión</title>
+<meta name="description" content="30 años transformando el arte en una herramienta de salud mental e inclusión. Presencia internacional en Ecuador, Colombia y Panamá.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!--
+  ===========================================================================
+  CÓMO AGREGAR TUS FOTOS REALES
+  ===========================================================================
+  Crea una carpeta "images" junto a este archivo y coloca tus fotos con estos
+  nombres exactos. Si el archivo no existe todavía, cada espacio muestra un
+  degradado de marca en su lugar (no un ícono roto), así que puedes publicar
+  la página YA y agregar fotos progresivamente.
+
+  images/hero.jpg            -> Foto ancha, grupo en el rooftop con skyline
+                                 (ej. la de los colliers naranjas en círculo)
+  images/historia.jpg        -> Retrato o foto de proceso (ej. DSC_0219 /
+                                 manos pintando)
+  images/galeria-1.jpg ... 6 -> Tus mejores tomas de la sesión (sugeridas:
+                                 DSC_0233, DSC_0234, DSC_0241, las de los
+                                 lienzos terminados tipo "Lumii_..._152123",
+                                 la del tucán pintado, candelas DSC_0245/46)
+  images/testimonio-1.jpg    -> Primer plano de un participante
+  images/testimonio-2.jpg    -> Primer plano de otro participante
+  images/testimonio-3.jpg    -> Primer plano de otro participante
+  images/panama.jpg          -> Si tienes una foto referencial de Panamá,
+                                 si no, deja el degradado
+  ===========================================================================
+-->
+
+<style>
+:root{
+  /* ---- Paleta: derivada de las fotos reales del rooftop al atardecer ---- */
+  --ink:        #16263B;   /* cielo nocturno del rooftop */
+  --ink-soft:   #2E435E;   /* navy más claro para texto sobre claro */
+  --parchment:  #FBF7EF;   /* lienzo / papel */
+  --parchment-2:#F3ECDD;
+  --marigold:   #E2853C;   /* collares de flores naranjas */
+  --ember:      #B85226;   /* naranja profundo, hover / énfasis */
+  --candle:     #F4C566;   /* luz de las velas */
+  --plum:       #4A3160;   /* acento secundario, noche */
+  --line:       rgba(22,38,59,0.12);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+html{scroll-behavior:smooth;}
+
+body{
+  background:var(--parchment);
+  color:var(--ink);
+  font-family:'Work Sans',sans-serif;
+  font-weight:400;
+  line-height:1.65;
+  overflow-x:hidden;
+}
+
+h1,h2,h3{
+  font-family:'Fraunces',serif;
+  font-weight:600;
+  color:var(--ink);
+  letter-spacing:-0.01em;
+}
+
+.eyebrow{
+  font-family:'Work Sans',sans-serif;
+  font-size:0.78rem;
+  font-weight:600;
+  letter-spacing:0.16em;
+  text-transform:uppercase;
+  color:var(--ember);
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:18px;
+}
+.eyebrow::before{
+  content:"";
+  width:26px;height:1px;
+  background:var(--ember);
+  display:inline-block;
+}
+
+a{color:inherit;text-decoration:none;}
+
+img{display:block;max-width:100%;}
+
+/* ---------------- NAV ---------------- */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px 6%;
+  transition:background .4s ease, padding .4s ease, box-shadow .4s ease;
+}
+.nav.scrolled{
+  background:rgba(251,247,239,0.92);
+  backdrop-filter:blur(10px);
+  padding:14px 6%;
+  box-shadow:0 1px 0 var(--line);
+}
+.nav-logo{
+  font-family:'Fraunces',serif;
+  font-weight:600;
+  font-size:1.05rem;
+  letter-spacing:-0.01em;
+  white-space:nowrap;
+  color:var(--parchment);
+  transition:color .4s ease;
+}
+.nav.scrolled .nav-logo{color:var(--ink);}
+.nav-links{display:flex;gap:26px;align-items:center;}
+.nav-links a{
+  font-size:0.85rem;font-weight:500;
+  color:rgba(251,247,239,0.85);
+  transition:color .4s ease;
+}
+.nav.scrolled .nav-links a{color:var(--ink-soft);}
+.nav-links a:hover{color:var(--candle);}
+.nav.scrolled .nav-links a:hover{color:var(--ember);}
+.nav-cta{
+  padding:10px 22px;
+  border-radius:30px;
+  border:1px solid rgba(251,247,239,0.5);
+  font-size:0.82rem;font-weight:600;
+}
+.nav.scrolled .nav-cta{border-color:var(--ink);}
+.nav-links-mobile-toggle{display:none;}
+
+/* ---------------- HERO ---------------- */
+.hero{
+  position:relative;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  padding:100px 6% 110px;
+  background:
+    linear-gradient(180deg, rgba(22,38,59,0.35) 0%, rgba(22,38,59,0.55) 55%, var(--ink) 100%),
+    url('images/hero.jpg') center 30%/cover no-repeat,
+    linear-gradient(160deg, #1B2C44 0%, #3A2A4D 60%, #16263B 100%);
+  background-blend-mode:normal;
+  color:var(--parchment);
+  overflow:hidden;
+}
+.hero::after{
+  /* candle glow ambience, ties to the closing ritual photos */
+  content:"";
+  position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 18% 80%, rgba(244,197,102,0.25) 0%, transparent 35%),
+    radial-gradient(circle at 75% 70%, rgba(226,133,60,0.18) 0%, transparent 30%);
+  animation:glow 7s ease-in-out infinite alternate;
+  pointer-events:none;
+}
+@keyframes glow{
+  0%{opacity:0.6;}
+  100%{opacity:1;}
+}
+.hero-inner{position:relative;z-index:2;max-width:920px;}
+.hero h1{
+  color:var(--parchment);
+  font-size:clamp(3.4rem,9vw,7.2rem);
+  line-height:0.98;
+  letter-spacing:-0.02em;
+  font-weight:700;
+  margin-bottom:30px;
+  text-shadow:0 6px 40px rgba(0,0,0,0.35);
+  opacity:0;
+  animation:riseIn 1s 0.2s cubic-bezier(.2,.8,.2,1) forwards;
+}
+.hero h1 em{
+  font-style:italic;
+  font-weight:500;
+  color:var(--candle);
+}
+.hero p{
+  font-size:1.12rem;
+  max-width:560px;
+  color:rgba(251,247,239,0.86);
+  opacity:0;
+  animation:riseIn 1s 0.45s cubic-bezier(.2,.8,.2,1) forwards;
+}
+.hero-ctas{
+  margin-top:38px;
+  display:flex;gap:18px;flex-wrap:wrap;
+  opacity:0;
+  animation:riseIn 1s 0.7s cubic-bezier(.2,.8,.2,1) forwards;
+}
+@keyframes riseIn{
+  from{opacity:0;transform:translateY(24px);}
+  to{opacity:1;transform:translateY(0);}
+}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:16px 32px;
+  border-radius:40px;
+  font-weight:600;font-size:0.92rem;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, background .35s ease;
+}
+.btn-primary{
+  background:var(--marigold);
+  color:var(--ink);
+  box-shadow:0 8px 24px rgba(226,133,60,0.35);
+}
+.btn-primary:hover{background:var(--ember);color:var(--parchment);transform:translateY(-3px);box-shadow:0 14px 30px rgba(184,82,38,0.4);}
+.btn-ghost{
+  border:1px solid rgba(251,247,239,0.4);
+  color:var(--parchment);
+}
+.btn-ghost:hover{border-color:var(--candle);color:var(--candle);transform:translateY(-3px);}
+
+.scroll-cue{
+  position:absolute;bottom:34px;left:6%;z-index:2;
+  display:flex;align-items:center;gap:10px;
+  font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;
+  color:rgba(251,247,239,0.7);
+}
+.scroll-cue .line{width:1px;height:34px;background:rgba(251,247,239,0.5);position:relative;overflow:hidden;}
+.scroll-cue .line::after{
+  content:"";position:absolute;top:-100%;left:0;width:100%;height:100%;
+  background:var(--candle);
+  animation:scrollLine 1.8s ease-in-out infinite;
+}
+@keyframes scrollLine{
+  0%{top:-100%;}
+  60%{top:100%;}
+  100%{top:100%;}
+}
+
+/* ---------------- TRUST BAR ---------------- */
+.trustbar{
+  background:var(--ink);
+  color:rgba(251,247,239,0.75);
+  padding:20px 6%;
+  display:flex;flex-wrap:wrap;gap:14px 40px;
+  justify-content:center;
+  font-size:0.82rem;
+  font-weight:500;
+  letter-spacing:0.02em;
+  border-top:1px solid rgba(251,247,239,0.08);
+}
+.trustbar span{display:flex;align-items:center;gap:10px;}
+.trustbar b{color:var(--candle);font-family:'Fraunces',serif;font-weight:600;}
+.trustbar .dot{width:4px;height:4px;border-radius:50%;background:var(--ember);}
+
+/* ---------------- SECTION GENERIC ---------------- */
+section{padding:130px 6%;}
+.section-head{max-width:640px;margin-bottom:64px;}
+.section-head h2{font-size:clamp(2rem,3.6vw,2.9rem);line-height:1.12;}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1);}
+.reveal.is-visible{opacity:1;transform:translateY(0);}
+
+/* ---------------- HISTORIA ---------------- */
+.historia{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:80px;
+  align-items:center;
+}
+.historia-media{
+  position:relative;
+  aspect-ratio:4/5;
+  border-radius:4px;
+  background:
+    url('images/historia.jpg') center 22%/cover no-repeat,
+    linear-gradient(155deg,var(--plum) 0%, var(--ink) 100%);
+  /* "easel frame" signature: thin double border + corner pins, echoing the
+     wooden easels in the real session photos */
+  outline:1px solid rgba(251,247,239,0.4);
+  outline-offset:14px;
+}
+.historia-media::before,
+.historia-media::after,
+.historia-media .pin{
+  content:"";position:absolute;width:7px;height:7px;border-radius:50%;
+  background:var(--marigold);
+}
+.historia-media .pin{top:-21px;left:-21px;}
+.historia-media .pin.tr{left:auto;right:-21px;}
+.historia-media .pin.bl{top:auto;bottom:-21px;}
+.historia-media .pin.br{top:auto;bottom:-21px;left:auto;right:-21px;}
+.historia-text p{color:var(--ink-soft);font-size:1.05rem;margin-bottom:20px;max-width:480px;}
+.historia-text p:last-child{margin-bottom:0;}
+
+/* ---------------- MÉTODO ---------------- */
+.metodo{background:var(--parchment-2);}
+.metodo-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:1px;
+  background:var(--line);
+  border:1px solid var(--line);
+}
+.metodo-card{
+  background:var(--parchment-2);
+  padding:42px 30px;
+  transition:background .4s ease, transform .4s ease;
+}
+.metodo-card:hover{background:var(--parchment);transform:translateY(-6px);}
+.metodo-card .num{
+  font-family:'Fraunces',serif;font-style:italic;font-weight:400;
+  font-size:1rem;color:var(--ember);margin-bottom:22px;display:block;
+}
+.metodo-card svg{margin-bottom:20px;width:34px;height:34px;color:var(--ink);}
+.metodo-card h3{font-size:1.15rem;margin-bottom:10px;font-weight:600;}
+.metodo-card p{font-size:0.92rem;color:var(--ink-soft);}
+
+/* ---------------- GALERÍA ---------------- */
+.galeria-grid{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  grid-auto-rows:130px;
+  gap:14px;
+}
+.g-item{
+  position:relative;
+  border-radius:3px;
+  overflow:hidden;
+  background:linear-gradient(150deg,var(--plum),var(--ink));
+  transition:transform .5s cubic-bezier(.2,.8,.2,1);
+}
+.g-item:hover{transform:scale(1.025);}
+.g-item img{width:100%;height:100%;object-fit:cover;}
+.g-item .bg{
+  position:absolute;inset:0;
+  background-size:cover;background-position:center;
+  transition:transform .7s ease;
+}
+.g-item:hover .bg{transform:scale(1.08);}
+.g1{grid-column:span 2;grid-row:span 2;}
+.g2{grid-column:span 2;grid-row:span 1;}
+.g3{grid-column:span 2;grid-row:span 1;}
+.g4{grid-column:span 2;grid-row:span 1;}
+.g5{grid-column:span 2;grid-row:span 2;}
+.g6{grid-column:span 2;grid-row:span 1;}
+
+/* ---------------- RESULTADOS ---------------- */
+.resultados{
+  background:var(--ink);
+  color:var(--parchment);
+  position:relative;
+  overflow:hidden;
+}
+.resultados::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 12% 20%, rgba(244,197,102,0.12) 0%, transparent 30%),
+    radial-gradient(circle at 88% 75%, rgba(74,49,96,0.4) 0%, transparent 35%);
+  animation:glow 9s ease-in-out infinite alternate;
+}
+.resultados-inner{position:relative;z-index:2;}
+.resultados p.lead{max-width:600px;color:rgba(251,247,239,0.8);font-size:1.1rem;margin-bottom:70px;}
+.stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:40px;
+  border-top:1px solid rgba(251,247,239,0.15);
+  padding-top:50px;
+}
+.stat h3{
+  font-size:clamp(2.4rem,4vw,3.4rem);
+  color:var(--candle);font-weight:500;margin-bottom:8px;
+}
+.stat span{font-size:0.85rem;color:rgba(251,247,239,0.65);letter-spacing:0.04em;}
+
+/* ---------------- TESTIMONIOS ---------------- */
+.testimonials{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:30px;
+}
+.testimonial{
+  background:var(--parchment-2);
+  padding:36px 32px;
+  border-radius:4px;
+  border-left:2px solid var(--marigold);
+}
+.testimonial-top{display:flex;align-items:center;gap:14px;margin-bottom:22px;}
+.testimonial-photo{
+  width:54px;height:54px;border-radius:50%;
+  background:
+    var(--ph-img, none) center/cover no-repeat,
+    linear-gradient(150deg,var(--plum),var(--ink));
+}
+.t1{background-image:url('images/testimonio-1.jpg');background-position:15% 25%;}
+.t2{background-image:url('images/testimonio-2.jpg');background-position:center 20%;}
+.t3{background-image:url('images/testimonio-3.jpg');background-position:22% 30%;}
+.testimonial-name strong{display:block;font-size:0.95rem;}
+.testimonial-name span{font-size:0.78rem;color:var(--ink-soft);}
+.testimonial p.quote{font-style:italic;font-family:'Fraunces',serif;font-size:1.08rem;color:var(--ink);}
+
+/* ---------------- PANAMÁ ---------------- */
+.panama{
+  background:
+    linear-gradient(110deg, rgba(22,38,59,0.88) 0%, rgba(74,49,96,0.78) 100%),
+    url('images/panama.jpg') center/cover no-repeat,
+    linear-gradient(120deg,#1B2C44,#3A2A4D);
+  color:var(--parchment);
+  border-radius:6px;
+  margin:0 6%;
+  padding:90px 60px;
+  width:88%;
+  position:relative;
+}
+.panama .eyebrow{color:var(--candle);}
+.panama .eyebrow::before{background:var(--candle);}
+.panama h2{color:var(--parchment);max-width:600px;font-size:clamp(1.9rem,3.2vw,2.6rem);}
+.panama p{max-width:560px;color:rgba(251,247,239,0.82);margin-top:20px;font-size:1.05rem;}
+.panama .btn-primary{margin-top:34px;}
+
+/* ---------------- CONTACTO ---------------- */
+.contacto{text-align:center;}
+.contacto .section-head{margin:0 auto 40px;text-align:center;}
+.contacto .eyebrow{justify-content:center;}
+.contacto .eyebrow::before{display:none;}
+.contacto p{max-width:560px;margin:0 auto 40px;color:var(--ink-soft);font-size:1.05rem;}
+
+/* ---------------- FOOTER ---------------- */
+footer{
+  padding:50px 6%;
+  background:var(--ink);
+  color:rgba(251,247,239,0.6);
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:14px;
+  font-size:0.85rem;
+}
+footer .foot-logo{font-family:'Fraunces',serif;color:var(--parchment);font-size:1.1rem;}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media(max-width:980px){
+  .nav-links{display:none;}
+  .historia{grid-template-columns:1fr;gap:50px;}
+  .metodo-grid{grid-template-columns:repeat(2,1fr);}
+  .galeria-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:180px;}
+  .g1,.g2,.g3,.g4,.g5,.g6{grid-column:span 1;grid-row:span 1;}
+  .g1,.g5{grid-row:span 2;}
+  .stats{grid-template-columns:1fr;gap:30px;}
+  .testimonials{grid-template-columns:1fr;}
+  .panama{padding:60px 30px;width:auto;}
+}
+@media(max-width:600px){
+  section{padding:90px 7%;}
+  .hero{padding:0 7% 70px;}
+  .metodo-grid{grid-template-columns:1fr;}
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;}
+  html{scroll-behavior:auto;}
+}
+
+:focus-visible{outline:2px solid var(--ember);outline-offset:3px;}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="nav-logo">La Casa del Búho Experiences</div>
+  <div class="nav-links">
+    <a href="#historia">Historia</a>
+    <a href="#metodo">Método</a>
+    <a href="#galeria">Galería</a>
+    <a href="#testimonios">Testimonios</a>
+    <a href="#panama">Presencia internacional</a>
+  </div>
+  <a href="#contacto" class="nav-cta btn-ghost btn" style="padding:9px 20px;">Hablemos</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <h1>El arte <em>salva vidas.</em></h1>
+    <p>Un modelo de inclusión, salud mental y bienestar emocional, con más de 30 años de trayectoria y presencia activa en Ecuador, Colombia y Panamá.</p>
+    <div class="hero-ctas">
+      <a href="#contacto" class="btn btn-primary">Brindale salud a los tuyos</a>
+      <a href="#metodo" class="btn btn-ghost">Método M.A.C.H.I.D. — arte terapia al alcance de todos</a>
+    </div>
+  </div>
+  <div class="scroll-cue"><div class="line"></div>Desplázate</div>
+</section>
+
+<div class="trustbar">
+  <span><b>30+</b> años de trayectoria</span>
+  <span class="dot"></span>
+  <span><b>200+</b> artistas formados</span>
+  <span class="dot"></span>
+  <span><b>1000+</b> impactos comunitarios</span>
+  <span class="dot"></span>
+  <span>Ecuador · Colombia · Panamá</span>
+</div>
+
+<section id="historia">
+  <div class="historia">
+    <div class="historia-media reveal">
+      <span class="pin"></span><span class="pin tr"></span><span class="pin bl"></span><span class="pin br"></span>
+    </div>
+    <div class="historia-text reveal">
+      <div class="eyebrow">Nuestra historia</div>
+      <h2 style="margin-bottom:24px;">Una metodología replicable que sana con el arte</h2>
+      <p>La Casa del Búho Experiences nace de la trayectoria de la escuela Arte Joven, con 30 años de experiencia enseñando arte a través del amor y la comprensión de cada artista, respetando sus pensamientos y sus límites.</p>
+      <p>Hoy el arte es una herramienta de prevención, integración y salud mental — con un método propio, probado en cientos de procesos reales, diseñado desde el inicio para replicarse en cualquier territorio que lo necesite.</p>
+    </div>
+  </div>
+</section>
+
+<section id="metodo" class="metodo">
+  <div class="section-head reveal">
+    <div class="eyebrow">Cómo trabajamos</div>
+    <h2>Método M.A.C.H.I.D.</h2>
+  </div>
+  <div class="metodo-grid reveal">
+    <div class="metodo-card">
+      <span class="num">01</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21s-7-4.6-9.5-9C.7 8.4 2.6 4 7 4c2.2 0 3.7 1.3 5 3 1.3-1.7 2.8-3 5-3 4.4 0 6.3 4.4 4.5 8C19 16.4 12 21 12 21z"/></svg>
+      <h3>Expresión emocional</h3>
+      <p>Espacios seguros de liberación interna, donde sentir no necesita explicación.</p>
+    </div>
+    <div class="metodo-card">
+      <span class="num">02</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12c4-7 14-7 18 0M3 12c4 7 14 7 18 0M3 12h18"/></svg>
+      <h3>Regulación del estrés</h3>
+      <p>Procesos artísticos diseñados para disminuir la tensión emocional acumulada.</p>
+    </div>
+    <div class="metodo-card">
+      <span class="num">03</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7" cy="8" r="3"/><circle cx="17" cy="8" r="3"/><path d="M2 21c0-3.3 2.2-6 5-6s5 2.7 5 6M12 21c0-3.3 2.2-6 5-6s5 2.7 5 6"/></svg>
+      <h3>Integración social</h3>
+      <p>Reconstrucción de vínculos y comunidad a través de la creación colectiva.</p>
+    </div>
+    <div class="metodo-card">
+      <span class="num">04</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2v6M12 16v6M4.2 4.2l4.2 4.2M15.5 15.5l4.2 4.2M2 12h6M16 12h6M4.2 19.8l4.2-4.2M15.5 8.5l4.2-4.2"/></svg>
+      <h3>Prevención emocional</h3>
+      <p>Intervenciones de acompañamiento y contención antes de la crisis, no después.</p>
+    </div>
+  </div>
+</section>
+
+<section id="galeria">
+  <div class="section-head reveal">
+    <div class="eyebrow">Galería de impacto</div>
+    <h2>Procesos reales, sesiones reales</h2>
+    <p style="color:var(--ink-soft);margin-top:14px;">Tomadas en nuestras sesiones de rooftop en Barranquilla, Colombia.</p>
+  </div>
+  <div class="galeria-grid reveal">
+    <div class="g-item g1"><div class="bg" style="background-image:url('images/galeria-1.jpg')"></div></div>
+    <div class="g-item g2"><div class="bg" style="background-image:url('images/galeria-2.jpg')"></div></div>
+    <div class="g-item g3"><div class="bg" style="background-image:url('images/galeria-3.jpg')"></div></div>
+    <div class="g-item g4"><div class="bg" style="background-image:url('images/galeria-4.jpg')"></div></div>
+    <div class="g-item g5"><div class="bg" style="background-image:url('images/galeria-5.jpg');background-position:center 20%;"></div></div>
+    <div class="g-item g6"><div class="bg" style="background-image:url('images/galeria-6.jpg')"></div></div>
+  </div>
+</section>
+
+<section class="resultados">
+  <div class="resultados-inner">
+    <div class="section-head reveal" style="margin-bottom:0;">
+      <div class="eyebrow" style="color:var(--candle);">Resultados e impacto</div>
+      <h2 style="color:var(--parchment);">El arte como herramienta de reducción del estrés, fortalecimiento emocional y prevención de conductas de riesgo.</h2>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><h3>30+</h3><span>AÑOS DE TRAYECTORIA</span></div>
+      <div class="stat"><h3>200+</h3><span>ARTISTAS FORMADOS</span></div>
+      <div class="stat"><h3>1000+</h3><span>IMPACTOS COMUNITARIOS</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="testimonios">
+  <div class="section-head reveal">
+    <div class="eyebrow">En sus palabras</div>
+    <h2>Testimonios</h2>
+  </div>
+  <div class="testimonials reveal">
+    <div class="testimonial">
+      <div class="testimonial-top">
+        <div class="testimonial-photo t1"></div>
+        <div class="testimonial-name"><strong>María</strong><span>Participante</span></div>
+      </div>
+      <p class="quote">Encontré un espacio para sanar y expresarme sin miedo.</p>
+    </div>
+    <div class="testimonial">
+      <div class="testimonial-top">
+        <div class="testimonial-photo t2"></div>
+        <div class="testimonial-name"><strong>Juan</strong><span>Joven artista</span></div>
+      </div>
+      <p class="quote">Mi ansiedad bajó y aprendí a comunicarme a través del arte.</p>
+    </div>
+    <div class="testimonial">
+      <div class="testimonial-top">
+        <div class="testimonial-photo t3"></div>
+        <div class="testimonial-name"><strong>Laura</strong><span>Madre de participante</span></div>
+      </div>
+      <p class="quote">El arte aquí no es solo aprender; es transformarse.</p>
+    </div>
+  </div>
+</section>
+
+<section id="panama">
+  <div class="panama reveal">
+    <div class="eyebrow">Presencia internacional</div>
+    <h2>Un modelo que ya opera en tres países</h2>
+    <p>Brindamos nuestros servicios de manera internacional, con presencia activa en Ecuador, Colombia y Panamá. No es un piloto: es una metodología con 30 años de trayectoria, lista para adaptarse a la institución, empresa u organismo que la necesite.</p>
+    <a href="https://wa.me/573015312268" class="btn btn-primary">Agendar una conversación</a>
+  </div>
+</section>
+
+<section id="contacto" class="contacto">
+  <div class="section-head reveal">
+    <div class="eyebrow">Aliados y cooperación</div>
+    <h2>Hablemos de tu institución</h2>
+  </div>
+  <p class="reveal">Si representas una institución, empresa u organismo internacional interesado en salud mental, inclusión y transformación social, conversemos sobre cómo el método M.A.C.H.I.D. puede adaptarse a tu comunidad.</p>
+  <a href="https://wa.me/573015312268" class="btn btn-primary reveal">Escribir por WhatsApp</a>
+</section>
+
+<footer>
+  <div class="foot-logo">La Casa del Búho Experiences</div>
+  <p>Enseñamos con amor desde 1994 — Barranquilla, Colombia</p>
+</footer>
+
+<script>
+// Nav background on scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
+
+// Scroll reveal
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('is-visible');
+      io.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
